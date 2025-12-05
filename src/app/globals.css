@@ -1,0 +1,912 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   VIDDHANA Platform - Global Styles
+   ============================================ */
+
+@layer base {
+  :root {
+    /* Primary Colors */
+    --primary-green: #00C853;
+    --primary-green-light: #69F0AE;
+    --primary-green-dark: #00A843;
+    
+    /* Accent Colors */
+    --accent-gold: #FFD700;
+    --accent-gold-light: #FFEB3B;
+    --accent-gold-dark: #FFC107;
+    
+    /* Semantic Colors */
+    --error: #F44336;
+    --error-light: #EF5350;
+    --error-dark: #D32F2F;
+    --warning: #FFD600;
+    --warning-light: #FFEB3B;
+    --warning-dark: #FBC02D;
+    --info: #2196F3;
+    --info-light: #64B5F6;
+    --info-dark: #1976D2;
+    --success: #00C853;
+    --success-light: #69F0AE;
+    --success-dark: #00A843;
+    
+    /* Wealth Purple */
+    --wealth-purple: #9C27B0;
+    --wealth-purple-light: #BA68C8;
+    --wealth-purple-dark: #7B1FA2;
+    
+    /* Light Mode */
+    --background: #ffffff;
+    --background-secondary: #f8fafc;
+    --foreground: #0f172a;
+    --surface: #f1f5f9;
+    --surface-elevated: #ffffff;
+    --border: #e2e8f0;
+    --border-hover: #cbd5e1;
+    --muted: #64748b;
+    --muted-foreground: #94a3b8;
+    
+    /* Tooltip Colors (Light Mode) */
+    --tooltip-bg: #ffffff;
+    --tooltip-border: #e2e8f0;
+    --tooltip-text: #0f172a;
+    --tooltip-label: #64748b;
+    
+    /* Radius */
+    --radius: 0.75rem;
+    --radius-sm: 0.5rem;
+    --radius-lg: 1rem;
+    --radius-xl: 1.5rem;
+  }
+
+  .dark {
+    /* Dark Mode */
+    --background: #0f172a;
+    --background-secondary: #0c1322;
+    --foreground: #f8fafc;
+    --surface: #1e293b;
+    --surface-elevated: #334155;
+    --border: #334155;
+    --border-hover: #475569;
+    --muted: #94a3b8;
+    --muted-foreground: #64748b;
+    
+    /* Tooltip Colors (Dark Mode) */
+    --tooltip-bg: #1f2937;
+    --tooltip-border: #374151;
+    --tooltip-text: #f9fafb;
+    --tooltip-label: #9ca3af;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  /* Selection */
+  ::selection {
+    background-color: var(--primary-green);
+    color: #0f172a;
+  }
+}
+
+/* ============================================
+   Custom Scrollbar
+   ============================================ */
+
+@layer utilities {
+  /* Scrollbar Styles */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: var(--border);
+    border-radius: 3px;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background-color: var(--border-hover);
+  }
+  
+  /* Hide scrollbar but keep functionality */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ============================================
+   Animation Classes
+   ============================================ */
+
+@layer utilities {
+  /* Fade animations */
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+  
+  .animate-fade-in-up {
+    animation: fadeInUp 0.6s ease-out forwards;
+  }
+  
+  .animate-fade-in-down {
+    animation: fadeInDown 0.6s ease-out forwards;
+  }
+  
+  .animate-fade-in-left {
+    animation: fadeInLeft 0.6s ease-out forwards;
+  }
+  
+  .animate-fade-in-right {
+    animation: fadeInRight 0.6s ease-out forwards;
+  }
+  
+  /* Scale animations */
+  .animate-scale-in {
+    animation: scaleIn 0.3s ease-out forwards;
+  }
+  
+  .animate-scale-in-center {
+    animation: scaleInCenter 0.4s ease-out forwards;
+  }
+  
+  /* Pulse glow effect */
+  .animate-pulse-glow {
+    animation: pulseGlow 2s ease-in-out infinite;
+  }
+  
+  /* Float animation */
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  /* Shimmer effect */
+  .animate-shimmer {
+    animation: shimmer 2s linear infinite;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.1) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+  }
+  
+  /* Gradient animation */
+  .animate-gradient {
+    background-size: 200% 200%;
+    animation: gradientShift 3s ease infinite;
+  }
+  
+  /* Spin slow */
+  .animate-spin-slow {
+    animation: spin 3s linear infinite;
+  }
+  
+  /* Bounce subtle */
+  .animate-bounce-subtle {
+    animation: bounceSubtle 2s ease-in-out infinite;
+  }
+  
+  /* Text balance */
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* ============================================
+   Keyframe Definitions
+   ============================================ */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes scaleInCenter {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(0, 200, 83, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(0, 200, 83, 0.6);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: -200% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes bounceSubtle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* ============================================
+   Gradient Utilities
+   ============================================ */
+
+@layer utilities {
+  .gradient-primary {
+    background: linear-gradient(135deg, var(--primary-green) 0%, var(--primary-green-dark) 100%);
+  }
+  
+  .gradient-gold {
+    background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-gold-dark) 100%);
+  }
+  
+  .gradient-wealth {
+    background: linear-gradient(135deg, var(--wealth-purple) 0%, var(--primary-green) 100%);
+  }
+  
+  .gradient-dark {
+    background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+  }
+  
+  .gradient-radial {
+    background: radial-gradient(ellipse at center, var(--surface) 0%, var(--background) 100%);
+  }
+  
+  .gradient-text-primary {
+    background: linear-gradient(135deg, var(--primary-green) 0%, var(--accent-gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .gradient-text-gold {
+    background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-gold-dark) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+/* ============================================
+   Glass Morphism
+   ============================================ */
+
+@layer utilities {
+  .glass {
+    background: rgba(30, 41, 59, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  .glass-light {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+  }
+  
+  .glass-dark {
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+}
+
+/* ============================================
+   Card Styles
+   ============================================ */
+
+@layer components {
+  .card {
+    @apply rounded-xl bg-surface border border-border p-6 transition-all duration-300;
+  }
+  
+  .card-hover {
+    @apply card hover:shadow-lg;
+  }
+  
+  .card-hover:hover {
+    border-color: rgba(0, 200, 83, 0.5);
+    box-shadow: 0 10px 15px -3px rgba(0, 200, 83, 0.1), 0 4px 6px -4px rgba(0, 200, 83, 0.1);
+  }
+  
+  .card-interactive {
+    @apply card cursor-pointer hover:scale-[1.02] active:scale-[0.98];
+  }
+  
+  .card-interactive:hover {
+    border-color: rgba(0, 200, 83, 0.5);
+    box-shadow: 0 10px 15px -3px rgba(0, 200, 83, 0.1), 0 4px 6px -4px rgba(0, 200, 83, 0.1);
+  }
+  
+  .card-elevated {
+    @apply rounded-xl bg-surface-elevated border border-border p-6 shadow-lg;
+  }
+}
+
+/* ============================================
+   Button Base Styles
+   ============================================ */
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-all duration-200;
+    @apply focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-background;
+    @apply disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none;
+  }
+  
+  .btn-primary {
+    @apply btn bg-primary-green text-[#0f172a] hover:bg-primary-green-dark;
+    @apply focus:ring-primary-green;
+  }
+  
+  .btn-secondary {
+    @apply btn bg-surface border border-border text-foreground;
+    @apply hover:bg-surface-elevated;
+    @apply focus:ring-border;
+  }
+  
+  .btn-secondary:hover {
+    border-color: rgba(0, 200, 83, 0.5);
+  }
+  
+  .btn-ghost {
+    @apply btn bg-transparent text-foreground hover:bg-surface;
+    @apply focus:ring-border;
+  }
+  
+  .btn-outline {
+    @apply btn bg-transparent border-2 border-primary-green text-primary-green;
+    @apply hover:bg-primary-green hover:text-[#0f172a];
+    @apply focus:ring-primary-green;
+  }
+  
+  .btn-gold {
+    @apply btn bg-accent-gold text-[#0f172a] hover:bg-accent-gold-dark;
+    @apply focus:ring-accent-gold;
+  }
+}
+
+/* ============================================
+   Custom Background Patterns
+   ============================================ */
+
+@layer utilities {
+  .bg-grid {
+    background-image: 
+      linear-gradient(rgba(0, 200, 83, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 200, 83, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+  
+  .bg-dots {
+    background-image: radial-gradient(rgba(0, 200, 83, 0.15) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+  
+  .bg-hero-gradient {
+    background: 
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(0, 200, 83, 0.15), transparent),
+      radial-gradient(ellipse 60% 40% at 80% 60%, rgba(255, 215, 0, 0.08), transparent),
+      radial-gradient(ellipse 50% 30% at 20% 80%, rgba(156, 39, 176, 0.08), transparent);
+  }
+}
+
+/* ============================================
+   Typography Enhancements
+   ============================================ */
+
+@layer utilities {
+  .heading-1 {
+    @apply text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight;
+  }
+  
+  .heading-2 {
+    @apply text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight;
+  }
+  
+  .heading-3 {
+    @apply text-2xl md:text-3xl font-bold tracking-tight;
+  }
+  
+  .heading-4 {
+    @apply text-xl md:text-2xl font-semibold;
+  }
+  
+  .body-large {
+    @apply text-lg md:text-xl text-muted;
+  }
+  
+  .body-base {
+    @apply text-base text-muted;
+  }
+  
+  .body-small {
+    @apply text-sm text-muted-foreground;
+  }
+}
+
+/* ============================================
+   Focus States
+   ============================================ */
+
+@layer utilities {
+  .focus-ring {
+    @apply focus:outline-none focus:ring-2 focus:ring-primary-green focus:ring-offset-2 focus:ring-offset-background;
+  }
+  
+  .focus-ring-inset {
+    @apply focus:outline-none focus:ring-2 focus:ring-primary-green focus:ring-inset;
+  }
+}
+
+/* ============================================
+   Responsive Container
+   ============================================ */
+
+@layer components {
+  .container-custom {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  
+  .container-narrow {
+    @apply mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8;
+  }
+  
+  .container-wide {
+    @apply mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-8;
+  }
+}
+
+/* ============================================
+   RainbowKit Theme Overrides
+   ============================================ */
+
+[data-rk] {
+  --rk-colors-accentColor: var(--primary-green) !important;
+  --rk-colors-accentColorForeground: #0f172a !important;
+}
+
+/* ============================================
+   Page Transition Wrapper
+   ============================================ */
+
+.page-transition {
+  animation: pageEnter 0.4s ease-out;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================
+   Marketplace Specific Styles
+   ============================================ */
+
+@layer utilities {
+  /* Line clamp utilities */
+  .line-clamp-1 {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Marketplace gradient text */
+  .gradient-text-marketplace {
+    background: linear-gradient(135deg, var(--wealth-purple) 0%, var(--primary-green) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Glow effects for marketplace */
+  .glow-purple {
+    box-shadow: 0 0 20px rgba(156, 39, 176, 0.3);
+  }
+
+  .glow-green {
+    box-shadow: 0 0 20px rgba(76, 175, 80, 0.3);
+  }
+
+  .glow-purple-lg {
+    box-shadow: 0 0 40px rgba(156, 39, 176, 0.4);
+  }
+}
+
+/* Asset card hover effects */
+.asset-card-glow {
+  position: relative;
+}
+
+.asset-card-glow::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(135deg, var(--wealth-purple), var(--primary-green));
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+
+.asset-card-glow:hover::before {
+  opacity: 0.5;
+  filter: blur(8px);
+}
+
+/* Chart tooltip styles */
+.chart-tooltip {
+  background: rgba(31, 41, 55, 0.95);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(75, 85, 99, 0.5);
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* Trading panel input focus */
+.trading-input:focus {
+  border-color: var(--wealth-purple);
+  box-shadow: 0 0 0 3px rgba(156, 39, 176, 0.1);
+}
+
+/* Verification badge pulse */
+.verification-pulse {
+  animation: verificationPulse 2s ease-in-out infinite;
+}
+
+@keyframes verificationPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(76, 175, 80, 0);
+  }
+}
+
+/* ============================================
+   SocialFi Animation Keyframes
+   ============================================ */
+
+/* Badge glow animation for reputation/achievement badges */
+@keyframes badgeGlow {
+  0%, 100% {
+    box-shadow: 0 0 15px var(--glow-color, rgba(156, 39, 176, 0.4));
+  }
+  50% {
+    box-shadow: 0 0 30px var(--glow-color, rgba(156, 39, 176, 0.6));
+  }
+}
+
+/* Level up burst effect */
+@keyframes levelUpBurst {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.5);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+/* Achievement shine effect */
+@keyframes achievementShine {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Reputation pulse animation */
+@keyframes reputationPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+}
+
+/* Rotating ring for legendary badges */
+@keyframes socialRing {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Copy trading success animation */
+@keyframes copySuccess {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* DAO join celebration */
+@keyframes daoJoin {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-10px) scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Follower notification pop */
+@keyframes followerPop {
+  0% {
+    transform: scale(0) rotate(-45deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.1) rotate(5deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+/* ============================================
+   SocialFi Utility Classes
+   ============================================ */
+
+@layer utilities {
+  /* Badge animations */
+  .animate-badge-glow {
+    animation: badgeGlow 2s ease-in-out infinite;
+  }
+  
+  .animate-level-up {
+    animation: levelUpBurst 0.8s ease-out forwards;
+  }
+  
+  .animate-achievement-shine {
+    animation: achievementShine 2s linear infinite;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.3) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+  }
+  
+  .animate-reputation-pulse {
+    animation: reputationPulse 2s ease-in-out infinite;
+  }
+  
+  .animate-social-ring {
+    animation: socialRing 8s linear infinite;
+  }
+  
+  .animate-copy-success {
+    animation: copySuccess 0.5s ease-out;
+  }
+  
+  .animate-dao-join {
+    animation: daoJoin 0.6s ease-out forwards;
+  }
+  
+  .animate-follower-pop {
+    animation: followerPop 0.4s ease-out forwards;
+  }
+  
+  /* Social gradient utilities */
+  .gradient-social {
+    background: linear-gradient(135deg, var(--wealth-purple) 0%, #E91E63 100%);
+  }
+  
+  .gradient-reputation {
+    background: linear-gradient(135deg, #FFD700 0%, #FF9800 50%, #F44336 100%);
+  }
+  
+  /* Badge tier gradients */
+  .gradient-bronze {
+    background: linear-gradient(135deg, #CD7F32 0%, #8B4513 100%);
+  }
+  
+  .gradient-silver {
+    background: linear-gradient(135deg, #C0C0C0 0%, #A9A9A9 100%);
+  }
+  
+  .gradient-gold {
+    background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+  }
+  
+  .gradient-platinum {
+    background: linear-gradient(135deg, #E5E4E2 0%, #A0AEC0 100%);
+  }
+  
+  .gradient-diamond {
+    background: linear-gradient(135deg, #B9F2FF 0%, #00CED1 100%);
+  }
+  
+  /* Social glow effects */
+  .glow-social {
+    box-shadow: 0 0 20px rgba(156, 39, 176, 0.4);
+  }
+  
+  .glow-reputation {
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+  }
+  
+  .glow-diamond {
+    box-shadow: 0 0 25px rgba(185, 242, 255, 0.5);
+  }
+}
+
+/* Shadow glow for roadmap current phase */
+.shadow-glow-green {
+  box-shadow: 0 0 20px rgba(0, 200, 83, 0.3);
+}
