@@ -1,0 +1,3 @@
+[submodule "viddhana-platform"]
+	path = viddhana-platform
+	url = https://github.com/Viddhanaa/Viddhana-Landpages.git
