@@ -2,6 +2,7 @@
 
 import React, { ReactNode, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -21,7 +22,6 @@ import {
   ChevronRight,
   LogOut,
   Wallet,
-  Sparkles,
   HelpCircle,
   Search,
   Moon,
@@ -130,8 +130,13 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
           <div className="flex h-20 items-center justify-between border-b border-border px-4">
             <Link href="/" className="flex items-center gap-2 group">
               <div className="relative w-10 h-10 flex items-center justify-center flex-shrink-0">
-                <div className="absolute inset-0 bg-primary-green/20 rounded-lg rotate-45 group-hover:rotate-90 transition-transform duration-300" />
-                <Sparkles className="w-6 h-6 text-primary-green relative z-10" />
+                <Image
+                  src="/logo_headerr.png"
+                  alt="Viddhana Logo"
+                  width={40}
+                  height={40}
+                  className="object-contain transition-transform duration-300 group-hover:scale-110"
+                />
               </div>
               <AnimatePresence mode="wait">
                 {!sidebarCollapsed && (

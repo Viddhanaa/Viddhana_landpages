@@ -1,7 +1,9 @@
 "use client";
 
+import { useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   LayoutDashboard,
@@ -14,7 +16,6 @@ import {
   Settings,
   ChevronLeft,
   ChevronRight,
-  Sparkles,
   LogOut,
   HelpCircle,
 } from "lucide-react";
@@ -93,8 +94,13 @@ export function Sidebar({
       <div className="h-20 flex items-center justify-between px-4 border-b border-border">
         <Link href="/" className="flex items-center gap-2 group">
           <div className="relative w-10 h-10 flex items-center justify-center flex-shrink-0">
-            <div className="absolute inset-0 bg-primary-green/20 rounded-lg rotate-45 group-hover:rotate-90 transition-transform duration-300" />
-            <Sparkles className="w-6 h-6 text-primary-green relative z-10" />
+            <Image
+              src="/logo_headerr.png"
+              alt="Viddhana Logo"
+              width={40}
+              height={40}
+              className="object-contain transition-transform duration-300 group-hover:scale-110"
+            />
           </div>
           <AnimatePresence mode="wait">
             {!collapsed && (

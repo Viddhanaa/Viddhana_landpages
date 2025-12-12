@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import {
-  Sparkles,
   Twitter,
   Github,
   MessageCircle,
@@ -101,8 +101,13 @@ export function Footer() {
               {/* Logo */}
               <Link href="/" className="flex items-center gap-2 group">
                 <div className="relative w-10 h-10 flex items-center justify-center">
-                  <div className="absolute inset-0 bg-primary-green/20 rounded-lg rotate-45 group-hover:rotate-90 transition-transform duration-300" />
-                  <Sparkles className="w-6 h-6 text-primary-green relative z-10" />
+                  <Image
+                    src="/logo_headerr.png"
+                    alt="Viddhana Logo"
+                    width={40}
+                    height={40}
+                    className="object-contain transition-transform duration-300 group-hover:scale-110"
+                  />
                 </div>
                 <span className="text-xl font-bold tracking-tight">
                   <span className="text-primary-green">VID</span>
