@@ -27,33 +27,30 @@ interface FooterSection {
 
 const footerSections: FooterSection[] = [
   {
-    title: "Products",
+    title: "Live Products",
     links: [
-      { label: "AI Prometheus", href: "/products/prometheus" },
-      { label: "Atlas Chain", href: "/products/atlas-chain" },
-      { label: "WealthForge", href: "/products/wealthforge" },
-      { label: "DePIN Oracle", href: "/products/depin-oracle" },
-      { label: "RWA Marketplace", href: "/rwa/marketplace" },
+      { label: "Mining Pool", href: "https://pool.viddhana.com", external: true },
+      { label: "Web Miner", href: "https://miner.viddhana.com", external: true },
+      { label: "Block Explorer", href: "https://explorer.viddhana.com", external: true },
+      { label: "RPC Endpoint", href: "https://rpc.viddhana.com", external: true },
+    ],
+  },
+  {
+    title: "Technology",
+    links: [
+      { label: "AI Prometheus", href: "/docs#prometheus" },
+      { label: "Atlas Chain", href: "/docs#atlas-chain" },
+      { label: "WealthForge", href: "/docs#wealthforge" },
+      { label: "DePIN Oracle", href: "/docs#depin" },
     ],
   },
   {
     title: "Resources",
     links: [
       { label: "Documentation", href: "/docs" },
-      { label: "Whitepaper", href: "/whitepaper", external: true },
-      { label: "API Reference", href: "/docs/api" },
-      { label: "Developer Portal", href: "/developers" },
-      { label: "FAQs", href: "/faqs" },
-    ],
-  },
-  {
-    title: "Company",
-    links: [
-      { label: "About Us", href: "/about" },
-      { label: "Roadmap", href: "/roadmap" },
       { label: "Tokenomics", href: "/tokenomics" },
-      { label: "Careers", href: "/careers" },
-      { label: "Blog", href: "/blog" },
+      { label: "API Reference", href: "/docs/api" },
+      { label: "FAQs", href: "/docs#faq" },
     ],
   },
   {
@@ -61,9 +58,7 @@ const footerSections: FooterSection[] = [
     links: [
       { label: "Terms of Service", href: "/terms" },
       { label: "Privacy Policy", href: "/privacy" },
-      { label: "Cookie Policy", href: "/cookies" },
       { label: "Risk Disclosure", href: "/risk-disclosure" },
-      { label: "Compliance", href: "/compliance" },
     ],
   },
 ];

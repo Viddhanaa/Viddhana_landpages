@@ -190,47 +190,47 @@ const comparisonData = [
 // Roadmap Data
 const roadmap = [
   {
-    phase: "Q4 2024 - Q1 2025",
+    phase: "Q4 2024",
     title: "Foundation",
-    status: "current",
+    status: "completed",
     items: [
       "Core Team & Advisory Board",
       "Whitepaper & Documentation",
       "Community Building",
-      "Seed Funding Round",
+      "Initial Development",
     ],
   },
   {
-    phase: "Q2 - Q3 2025",
-    title: "Infrastructure",
-    status: "upcoming",
+    phase: "Q1 2025",
+    title: "Mainnet Launch",
+    status: "completed",
     items: [
-      "Atlas Chain Testnet",
+      "Viddhana Blockchain Mainnet",
+      "$BTCD Token Live",
+      "Block Explorer Launch",
+      "Mining Pool & Web Miner",
+    ],
+  },
+  {
+    phase: "Q2 2025",
+    title: "Ecosystem Growth",
+    status: "current",
+    items: [
       "AI Prometheus Beta",
-      "$BTCD Token Deployment",
-      "Security Audits",
+      "RWA Marketplace Alpha",
+      "Mobile App Development",
+      "Partnership Expansion",
     ],
   },
   {
-    phase: "Q4 2025",
-    title: "Launch",
+    phase: "Q3-Q4 2025",
+    title: "Full Platform",
     status: "upcoming",
     items: [
-      "Atlas Chain Mainnet",
-      "$BTCD Token Generation Event",
-      "RWA Marketplace Launch",
-      "WealthForge Beta",
-    ],
-  },
-  {
-    phase: "2026+",
-    title: "Expansion",
-    status: "upcoming",
-    items: [
-      "Southeast Asia Expansion",
-      "Regulatory Licenses",
-      "Mobile App Launch",
-      "$100B AUM Target by 2030",
+      "WealthForge Launch",
+      "DePIN Oracle Network",
+      "Cross-chain Bridge",
+      "DAO Governance",
     ],
   },
 ];
@@ -265,8 +265,8 @@ export default function LandingPage() {
             {/* Badge */}
             <div className="mb-8">
               <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-green/10 border border-primary-green/20 text-primary-green text-sm font-medium">
-                <Sparkles className="w-4 h-4" />
-                Launching Q4 2025
+                <span className="w-2 h-2 bg-primary-green rounded-full animate-pulse" />
+                Mainnet Live
                 <ChevronRight className="w-4 h-4" />
               </span>
             </div>
@@ -288,28 +288,32 @@ export default function LandingPage() {
 
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link
-                href="/dashboard"
+              <a
+                href="https://miner.viddhana.com"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="btn-primary px-8 py-4 text-lg group"
               >
-                Launch App
+                Start Mining
                 <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
-              </Link>
-              <Link
-                href="/docs"
+              </a>
+              <a
+                href="https://explorer.viddhana.com"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="btn-secondary px-8 py-4 text-lg"
               >
-                Read Whitepaper
-              </Link>
+                Explore Blockchain
+              </a>
             </div>
 
             {/* Stats */}
             <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-8">
               {[
-                { value: "$100B", label: "AUM Target 2030" },
-                { value: "10M+", label: "Target Users" },
-                { value: "<1s", label: "Tx Finality" },
-                { value: "SEA", label: "Primary Market" },
+                { value: "Live", label: "Mainnet Status" },
+                { value: "69K+", label: "Blocks Mined" },
+                { value: "<1s", label: "Block Time" },
+                { value: "BTCD", label: "Native Token" },
               ].map((stat, i) => (
                 <div key={i} className="text-center">
                   <div className="text-3xl md:text-4xl font-bold text-primary-green mb-1">
@@ -700,6 +704,8 @@ export default function LandingPage() {
                       "absolute left-2.5 md:left-1/2 w-3 h-3 rounded-full md:-translate-x-1/2 border-2",
                       phase.status === "current"
                         ? "bg-primary-green border-primary-green animate-pulse"
+                        : phase.status === "completed"
+                        ? "bg-primary-green border-primary-green"
                         : "bg-background border-border"
                     )}
                   />
@@ -714,7 +720,9 @@ export default function LandingPage() {
                       className={cn(
                         "card-hover",
                         phase.status === "current" &&
-                          "border-primary-green/50 shadow-glow-green"
+                          "border-primary-green/50 shadow-glow-green",
+                        phase.status === "completed" &&
+                          "border-primary-green/30 bg-primary-green/5"
                       )}
                     >
                       <div className="flex items-center gap-3 mb-4 md:justify-end">
@@ -725,10 +733,12 @@ export default function LandingPage() {
                                 "px-3 py-1 rounded-full text-xs font-medium",
                                 phase.status === "current"
                                   ? "bg-primary-green/10 text-primary-green"
+                                  : phase.status === "completed"
+                                  ? "bg-primary-green/20 text-primary-green"
                                   : "bg-surface text-muted"
                               )}
                             >
-                              {phase.phase}
+                              {phase.status === "completed" ? "✓ " : ""}{phase.phase}
                             </span>
                             <h3 className="text-xl font-semibold">{phase.title}</h3>
                           </>
@@ -741,10 +751,12 @@ export default function LandingPage() {
                                 "px-3 py-1 rounded-full text-xs font-medium",
                                 phase.status === "current"
                                   ? "bg-primary-green/10 text-primary-green"
+                                  : phase.status === "completed"
+                                  ? "bg-primary-green/20 text-primary-green"
                                   : "bg-surface text-muted"
                               )}
                             >
-                              {phase.phase}
+                              {phase.status === "completed" ? "✓ " : ""}{phase.phase}
                             </span>
                           </>
                         )}
@@ -779,7 +791,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* CTA Footer - WealthForge Challenge */}
+      {/* CTA Footer - Mining Section */}
       <section className="py-20 lg:py-32 relative overflow-hidden">
         {/* Background */}
         <div className="absolute inset-0 gradient-wealth opacity-10" />
@@ -790,67 +802,64 @@ export default function LandingPage() {
             {/* Badge */}
             <div className="mb-6">
               <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent-gold/10 border border-accent-gold/20 text-accent-gold text-sm font-medium">
-                <Trophy className="w-4 h-4" />
-                WealthForge Challenge
+                <Cpu className="w-4 h-4" />
+                Start Mining BTCD
               </span>
             </div>
 
             <h2 className="heading-2 mb-6">
-              Ready to Forge Your Wealth?
+              Join the Viddhana Mining Network
             </h2>
 
             <p className="body-large mb-10 max-w-2xl mx-auto">
-              Join the WealthForge Challenge and compete for $100,000+ in prizes.
-              Complete quests, build strategies, and climb the leaderboard.
+              Mine BTCD tokens using our browser-based miner or connect to our mining pool.
+              No special hardware required - start earning today.
             </p>
 
-            {/* Prize Tiers */}
+            {/* Mining Options */}
             <div className="grid sm:grid-cols-3 gap-6 mb-10">
               {[
-                { place: "1st", prize: "$50,000", color: "accent-gold" },
-                { place: "2nd", prize: "$30,000", color: "muted" },
-                { place: "3rd", prize: "$20,000", color: "warning-dark" },
-              ].map((tier, i) => (
-                <div
+                { title: "Web Miner", desc: "Mine in browser", link: "https://miner.viddhana.com" },
+                { title: "Mining Pool", desc: "Join the pool", link: "https://pool.viddhana.com" },
+                { title: "Explorer", desc: "Track blocks", link: "https://explorer.viddhana.com" },
+              ].map((option, i) => (
+                <a
                   key={i}
-                  className={cn(
-                    "p-6 rounded-xl border",
-                    tier.color === "accent-gold"
-                      ? "border-accent-gold/50 bg-accent-gold/5"
-                      : "border-border bg-surface/50"
-                  )}
+                  href={option.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-6 rounded-xl border border-border bg-surface/50 hover:border-primary-green/50 hover:bg-surface transition-all group"
                 >
-                  <div
-                    className={cn(
-                      "text-sm font-medium mb-2",
-                      tier.color === "accent-gold"
-                        ? "text-accent-gold"
-                        : "text-muted"
-                    )}
-                  >
-                    {tier.place} Place
+                  <div className="text-lg font-semibold text-foreground mb-1 group-hover:text-primary-green transition-colors">
+                    {option.title}
                   </div>
-                  <div className="text-2xl font-bold text-foreground">
-                    {tier.prize}
+                  <div className="text-sm text-muted">
+                    {option.desc}
                   </div>
-                </div>
+                </a>
               ))}
             </div>
 
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link href="/dashboard/wealthforge" className="btn-gold px-8 py-4 text-lg group">
-                Enter Challenge
-                <Trophy className="w-5 h-5 transition-transform group-hover:rotate-12" />
-              </Link>
-              <Link href="/products/wealthforge" className="btn-ghost px-8 py-4 text-lg">
+              <a 
+                href="https://miner.viddhana.com" 
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-gold px-8 py-4 text-lg group"
+              >
+                Start Mining Now
+                <Rocket className="w-5 h-5 transition-transform group-hover:translate-x-1" />
+              </a>
+              <Link href="/docs" className="btn-ghost px-8 py-4 text-lg">
                 Learn More
               </Link>
             </div>
 
-            {/* Countdown or Launch Info */}
-            <p className="mt-8 text-muted">
-              Challenge starts Q4 2025 · Limited to first 10,000 participants
+            {/* Status */}
+            <p className="mt-8 text-muted flex items-center justify-center gap-2">
+              <span className="w-2 h-2 bg-primary-green rounded-full animate-pulse" />
+              Network is live · Mining rewards active
             </p>
           </div>
         </div>

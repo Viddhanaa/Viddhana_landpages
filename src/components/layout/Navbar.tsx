@@ -14,7 +14,17 @@ interface NavItem {
 
 const navItems: NavItem[] = [
   {
-    label: "Platform",
+    label: "Products",
+    href: "#",
+    children: [
+      { label: "Mining Pool", href: "https://pool.viddhana.com", description: "Mine BTCD with our pool" },
+      { label: "Web Miner", href: "https://miner.viddhana.com", description: "Browser-based mining dashboard" },
+      { label: "Block Explorer", href: "https://explorer.viddhana.com", description: "Explore the blockchain" },
+      { label: "RPC Endpoint", href: "https://rpc.viddhana.com", description: "Connect to Viddhana network" },
+    ],
+  },
+  {
+    label: "Technology",
     href: "#",
     children: [
       { label: "AI Prometheus", href: "/docs#prometheus", description: "AI-powered wealth management" },
@@ -23,19 +33,8 @@ const navItems: NavItem[] = [
       { label: "DePIN Oracle", href: "/docs#depin", description: "Real-world asset data feeds" },
     ],
   },
-  {
-    label: "Explore",
-    href: "#",
-    children: [
-      { label: "Dashboard", href: "/dashboard", description: "Platform overview (Preview)" },
-      { label: "Marketplace", href: "/marketplace", description: "RWA marketplace (Preview)" },
-      { label: "Staking", href: "/staking", description: "Yield farming (Preview)" },
-      { label: "WealthForge", href: "/wealthforge", description: "DeFi challenges (Preview)" },
-    ],
-  },
   { label: "Docs", href: "/docs" },
   { label: "Tokenomics", href: "/tokenomics" },
-  { label: "Roadmap", href: "/roadmap" },
 ];
 
 export function Navbar() {
